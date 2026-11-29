@@ -20,4 +20,4 @@ object Seekur {
 
 @Composable
 fun SeekurTheme(content: @Composable () -> Unit) =
-    GlassTheme(GlassColors(accent = Seekur.accent, red = Seekur.red, green = Seekur.green), content)
+    GlassTheme(GlassColors(accent = Seekur.accent, red = Seekur.red, green = Seekur.green), appearance = com.everettpenne.glass.rememberGlassLookSetting().appearance, content = content)
