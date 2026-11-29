@@ -61,6 +61,10 @@ fun SettingsScreen(onBack: () -> Unit, onAccounts: () -> Unit) {
                 SwitchRow(Icons.Rounded.PhoneAndroid, "Save on this device", saveLocally, settings::setSaveLocally)
             }
             var icon by remember { mutableStateOf(AppIcons.current(context)) }
+            // The suite's look (Uno Launcher's): Standard, Frosted Glass, Hyper Glass, and Reduce Transparency.
+            Group("Look", footer = "The same looks as Uno Launcher. Reduce Transparency draws plain cards instead of glass, in every look.") {
+                com.everettpenne.glass.GlassLookRows(com.everettpenne.glass.rememberGlassLookSetting())
+            }
             Group("App Icon", footer = "Your launcher may take a moment to update, and some show a brief flicker.") {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 14.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
                     for (option in AppIcon.entries) IconChoice(option, selected = option == icon) { AppIcons.select(context, option); icon = option }
